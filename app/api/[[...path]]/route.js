@@ -1,13 +1,18 @@
+import fs from 'fs/promises';
+import path from 'path';
 import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '@/lib/mongodb';
 import { PRODUCTS } from '@/lib/products';
+import { saveUploadedMotorPricing } from '@/lib/pricing/engine';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-admin-password',
 };
+
+const PRICE_LIST_FILE = path.join(process.cwd(), 'data', 'motor-pricing.xlsx');
 
 const json = (data, status = 200) => NextResponse.json(data, { status, headers: cors });
 
@@ -46,6 +51,24 @@ export async function GET(request) {
       return json({ product });
     }
 
+    if (parts[0] === 'admin' && parts[1] === 'pricing' && parts[2] === 'latest-price-list') {
+      if (!checkAdmin(request)) return json({ error: 'Unauthorized' }, 401);
+      try {
+        const buffer = await fs.readFile(PRICE_LIST_FILE);
+        return new NextResponse(buffer, {
+          status: 200,
+          headers: {
+            ...cors,
+            'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition': 'attachment; filename="motor-pricing.xlsx"',
+            'Cache-Control': 'no-store',
+          },
+        });
+      } catch {
+        return json({ error: 'Price list not found' }, 404);
+      }
+    }
+
     // GET /api/admin/enquiries (protected)
     if (parts[0] === 'admin' && parts[1] === 'enquiries') {
       if (!checkAdmin(request)) return json({ error: 'Unauthorized' }, 401);
@@ -70,7 +93,21 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     const parts = getPath(request);
-    const body = await request.json();
+    const contentType = request.headers.get('content-type') || '';
+
+    if (parts[0] === 'admin' && parts[1] === 'pricing' && parts[2] === 'upload') {
+      if (!checkAdmin(request)) return json({ error: 'Unauthorized' }, 401);
+      const formData = await request.formData();
+      const file = formData.get('file');
+      if (!(file instanceof File)) {
+        return json({ error: 'A valid Excel file is required' }, 400);
+      }
+
+      const result = await saveUploadedMotorPricing(file);
+      return json({ success: true, ...result, message: 'Motor pricing list uploaded successfully.' });
+    }
+
+    const body = contentType.includes('application/json') ? await request.json() : {};
 
     // POST /api/rfq - submit Request for Quotation
     if (parts[0] === 'rfq') {
@@ -89,6 +126,7 @@ export async function POST(request) {
         company: String(body.company).trim(),
         country: String(body.country || 'India').trim(),
         product: String(body.product).trim(),
+        pricingType: String(body.pricingType || 'Dealer Pricing').trim(),
         quantity: String(body.quantity || '').trim(),
         specifications: String(body.specifications || '').trim(),
         message: String(body.message).trim(),

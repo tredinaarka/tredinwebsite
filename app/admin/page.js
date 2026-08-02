@@ -8,6 +8,9 @@ export default function AdminPage() {
   const [token, setToken] = useState(null);
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [uploadMessage, setUploadMessage] = useState('');
   const [data, setData] = useState({ rfqs: [], contacts: [] });
   const [tab, setTab] = useState('rfqs');
 
@@ -59,6 +62,30 @@ export default function AdminPage() {
       toast.success('Status updated');
       fetchData(token);
     } catch (err) { toast.error(err.message); }
+  };
+
+  const uploadPricingFile = async (e) => {
+    e.preventDefault();
+    if (!selectedFile || !token) return;
+    setUploading(true);
+    setUploadMessage('');
+
+    try {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      const res = await fetch('/api/admin/pricing/upload', { method: 'POST', headers: { 'x-admin-password': token }, body: formData });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Upload failed');
+      setUploadMessage(`${d.rowCount} rows updated successfully. Latest file: ${d.updatedAt}`);
+      toast.success('Pricing list updated');
+      setSelectedFile(null);
+      e.target.reset();
+    } catch (err) {
+      setUploadMessage(err.message);
+      toast.error(err.message);
+    } finally {
+      setUploading(false);
+    }
   };
 
   if (!token) {
@@ -137,6 +164,20 @@ export default function AdminPage() {
               {[...data.rfqs, ...data.contacts].filter(x => new Date(x.createdAt).toDateString() === new Date().toDateString()).length}
             </div>
           </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 mb-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="font-display text-2xl font-bold">Motor Pricing Upload</div>
+              <p className="mt-1 text-sm text-slate-400">Upload a new Excel master file to replace the current pricing snapshot automatically.</p>
+            </div>
+            <form onSubmit={uploadPricingFile} className="flex flex-col gap-3 md:flex-row md:items-center">
+              <input type="file" accept=".xls,.xlsx,.csv" onChange={(e) => setSelectedFile(e.target.files?.[0] || null)} className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200" />
+              <button type="submit" disabled={!selectedFile || uploading} className="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold disabled:opacity-60">{uploading ? 'Uploading...' : 'Upload Excel'}</button>
+            </form>
+          </div>
+          {uploadMessage && <div className="mt-3 text-sm text-amber-400">{uploadMessage}</div>}
         </div>
 
         <div className="flex gap-2 mb-6">

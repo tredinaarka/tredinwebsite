@@ -160,7 +160,7 @@ def test_rfq_submission():
             "company": "Industrial Manufacturing Corp",
             "product": "Centrifugal Blowers",
             "message": "We need 5 units of high-pressure centrifugal blowers for our cement plant expansion project.",
-            "phone": "+91-9876543210",
+            "phone": "+91-8100330040",
             "country": "India",
             "quantity": "5 units",
             "specifications": "Airflow: 50,000 m³/hr, Pressure: 1500 mmWC"

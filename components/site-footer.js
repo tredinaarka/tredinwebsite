@@ -5,34 +5,36 @@ import { PRODUCTS } from '@/lib/products';
 export default function SiteFooter() {
   return (
     <footer className="border-t border-slate-800 bg-slate-950">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 mb-5">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
-                <Factory className="w-5 h-5 text-slate-950" strokeWidth={2.5} />
+            <Link href="/" className="mb-5 flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-600">
+                <Factory className="h-5 w-5 text-slate-950" strokeWidth={2.5} />
               </div>
-              <div className="font-display font-bold text-xl">TRED<span className="text-amber-500">.in</span></div>
+              <div className="font-display text-xl font-bold text-white">
+                TRED<span className="text-amber-500">.in</span>
+              </div>
             </Link>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-md">
-              Engineered in India for the world&apos;s toughest industrial environments. Manufacturing premium blowers, fans, motors, valves and custom systems since inception.
+            <p className="max-w-md text-sm leading-6 text-slate-400">
+              TRED is a premium industrial procurement marketplace for plant engineers, sourcing managers and project buyers seeking verified equipment, reliable suppliers and fast quotation support.
             </p>
-            <div className="flex gap-3 mt-6">
+            <div className="mt-6 flex gap-3">
               {[Linkedin, Facebook, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 rounded-lg border border-slate-800 flex items-center justify-center text-slate-400 hover:text-amber-500 hover:border-amber-500/50 transition-colors">
-                  <Icon className="w-4 h-4" />
+                <a key={i} href="#" className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-400 transition-colors hover:border-amber-500/50 hover:text-amber-500">
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
           </div>
 
           <div>
-            <div className="font-display font-semibold text-sm text-slate-100 mb-4 uppercase tracking-wider">Products</div>
+            <div className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-slate-100">Products</div>
             <ul className="space-y-2.5">
-              {PRODUCTS.map(p => (
-                <li key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="text-sm text-slate-400 hover:text-amber-500 transition-colors">
-                    {p.name}
+              {PRODUCTS.slice(0, 5).map((product) => (
+                <li key={product.slug}>
+                  <Link href={`/products/${product.slug}`} className="text-sm text-slate-400 transition-colors hover:text-amber-500">
+                    {product.name}
                   </Link>
                 </li>
               ))}
@@ -40,27 +42,32 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <div className="font-display font-semibold text-sm text-slate-100 mb-4 uppercase tracking-wider">Company</div>
+            <div className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-slate-100">Company</div>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/#about" className="hover:text-amber-500">About Us</Link></li>
-              <li><Link href="/#industries" className="hover:text-amber-500">Industries</Link></li>
-              <li><Link href="/#projects" className="hover:text-amber-500">Projects</Link></li>
-              <li><Link href="/#contact" className="hover:text-amber-500">Contact</Link></li>
+              <li><Link href="/#categories" className="hover:text-amber-500">Categories</Link></li>
+              <li><Link href="/#brands" className="hover:text-amber-500">Brands</Link></li>
+              <li><Link href="/#products" className="hover:text-amber-500">Products</Link></li>
+              <li><Link href="/#why-tred" className="hover:text-amber-500">Why TRED</Link></li>
               <li><Link href="/#rfq" className="hover:text-amber-500">Request Quote</Link></li>
             </ul>
           </div>
 
           <div>
-            <div className="font-display font-semibold text-sm text-slate-100 mb-4 uppercase tracking-wider">Contact</div>
+            <div className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-slate-100">Contact</div>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" /> Plot 42, Industrial Area, Ahmedabad, Gujarat 380015, India</li>
-              <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 text-amber-500" /> +91 98765 43210</li>
-              <li className="flex items-center gap-2.5"><Mail className="w-4 h-4 text-amber-500" /> sales@tred.in</li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                <span className="whitespace-pre-line">DEBIR PARA, MITRA NAGAR, III No. GATE
+Howrah, West Bengal 711114
+India</span>
+              </li>
+              <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-amber-500" /> +91 8100330040</li>
+              <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-amber-500" /> tred@arkamondal.com</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 md:flex-row">
           <div className="text-xs text-slate-500">© {new Date().getFullYear()} TRED Industries Pvt. Ltd. All rights reserved.</div>
           <div className="flex gap-6 text-xs text-slate-500">
             <a href="#" className="hover:text-amber-500">Privacy Policy</a>

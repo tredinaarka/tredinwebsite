@@ -1,26 +1,42 @@
 import './globals.css';
-import { Toaster } from 'sonner';
+import { Providers } from './providers';
 
 export const metadata = {
-  title: 'TRED.in – Industrial Blowers, Fans, Motors, Valves & Rotary Furnaces | Premium B2B Manufacturer',
-  description: 'TRED.in manufactures centrifugal blowers, axial flow fans, electrical motors, rotary air lock valves, rotary furnaces and custom industrial equipment for cement, power, steel, chemical and pharmaceutical industries. Request a quote today.',
-  keywords: 'centrifugal blower manufacturer, axial flow fan India, industrial motor supplier, rotary air lock valve, rotary furnace manufacturer, custom industrial equipment, TRED industries',
-  openGraph: {
-    title: 'TRED.in – Premium Industrial Manufacturing',
-    description: 'Enterprise-grade industrial equipment for the world\'s toughest environments.',
-    type: 'website',
-  },
-  robots: 'index, follow',
-};
+  title: "TRED.in | Engineering Supply. Simplified.",
+  description:
+    "TRED is India's modern B2B industrial procurement platform connecting businesses with trusted engineering products, verified suppliers, and technical sourcing solutions.",
 
-export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 5 };
+  keywords: [
+    "industrial procurement",
+    "B2B industrial platform",
+    "engineering products",
+    "industrial equipment",
+    "centrifugal blowers",
+    "axial flow fans",
+    "electric motors",
+    "rotary air lock valves",
+    "industrial suppliers",
+    "TRED"
+  ],
+
+  openGraph: {
+    title: "TRED | Engineering Supply. Simplified.",
+    description:
+      "India's modern industrial procurement platform.",
+    type: "website",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="antialiased bg-slate-950 text-slate-100">
-        {children}
-        <Toaster position="top-right" theme="dark" richColors />
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen bg-slate-950 text-slate-50 antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

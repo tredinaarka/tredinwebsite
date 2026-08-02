@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Download, ArrowRight, Package } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Download, ArrowRight, Package, PhoneCall } from 'lucide-react';
 import SiteNav from '@/components/site-nav';
 import SiteFooter from '@/components/site-footer';
 import ProductEnquiryForm from './enquiry-form';
+import MotorPricingSearch from '@/components/motor-pricing-search';
 import { PRODUCTS } from '@/lib/products';
+import { readMotorPricingRows, getLatestPriceListDownloadPath } from '@/lib/pricing/engine';
+import { formatIndianCurrency } from '@/lib/pricing/config';
 
 export async function generateStaticParams() {
   return PRODUCTS.map(p => ({ slug: p.slug }));
@@ -27,6 +30,9 @@ export default async function ProductDetail({ params }) {
   if (!product) return notFound();
 
   const related = PRODUCTS.filter(p => p.slug !== slug).slice(0, 3);
+  const pricingRows = await readMotorPricingRows();
+  const priceRow = pricingRows[0] || null;
+  const priceListUrl = await getLatestPriceListDownloadPath();
 
   return (
     <main className="relative overflow-x-hidden">
@@ -48,13 +54,26 @@ export default async function ProductDetail({ params }) {
               <h1 className="mt-5 font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05]">{product.name}</h1>
               <p className="mt-3 text-lg text-amber-500">{product.tagline}</p>
               <p className="mt-6 text-slate-300 leading-relaxed">{product.description}</p>
+
+              <div className="mt-8 rounded-2xl border border-amber-500/25 bg-slate-900/70 p-5 shadow-lg shadow-amber-950/20">
+                <div className="text-xs uppercase tracking-[0.28em] text-slate-400">Online Price</div>
+                <div className="mt-2 font-display text-4xl font-bold text-amber-400">{formatIndianCurrency(priceRow?.onlinePrice || 0)}</div>
+                <p className="mt-2 text-sm text-slate-400">Prices are indicative and subject to change without notice.</p>
+              </div>
+
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#enquire" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition-all hover:shadow-xl hover:shadow-amber-500/30">
-                  Enquire Now <ArrowRight className="w-4 h-4" />
-                </Link>
-                <button className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700 font-semibold transition-all">
-                  <Download className="w-4 h-4" /> Datasheet (PDF)
-                </button>
+                <a href="#enquire" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition-all hover:shadow-xl hover:shadow-amber-500/30">
+                  <PhoneCall className="w-4 h-4" /> Contact for Pricing
+                </a>
+                {priceListUrl ? (
+                  <a href={priceListUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700 font-semibold transition-all">
+                    <Download className="w-4 h-4" /> Download Latest Price List (Excel)
+                  </a>
+                ) : (
+                  <div className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800/30 border border-slate-700 text-sm text-slate-400">
+                    <Download className="w-4 h-4" /> Upload Excel in admin for live pricing
+                  </div>
+                )}
               </div>
             </div>
 
@@ -110,6 +129,12 @@ export default async function ProductDetail({ params }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <MotorPricingSearch rows={pricingRows} priceListUrl={priceListUrl} />
         </div>
       </section>
 

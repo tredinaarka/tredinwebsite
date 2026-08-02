@@ -5,17 +5,39 @@ import { Send, Loader2 } from 'lucide-react';
 
 export default function ProductEnquiryForm({ productName }) {
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', country: 'India', quantity: '', specifications: '', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    country: 'India',
+    product: productName,
+    pricingType: 'Dealer Pricing',
+    quantity: '',
+    specifications: '',
+    message: '',
+  });
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, product: productName }) });
+      const res = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed');
       toast.success(data.message || 'RFQ submitted');
-      setForm({ name: '', email: '', phone: '', company: '', country: 'India', quantity: '', specifications: '', message: '' });
+      setForm({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        country: 'India',
+        product: productName,
+        pricingType: 'Dealer Pricing',
+        quantity: '',
+        specifications: '',
+        message: '',
+      });
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -56,6 +78,18 @@ export default function ProductEnquiryForm({ productName }) {
       <div>
         <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Technical Specifications</label>
         <textarea rows={2} className={`mt-1.5 ${inputCls}`} value={form.specifications} onChange={e => setForm({ ...form, specifications: e.target.value })} placeholder="Airflow, pressure, temperature, material..." />
+      </div>
+      <div>
+        <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Request Type *</label>
+        <select value={form.pricingType} onChange={e => setForm({ ...form, pricingType: e.target.value })} className={`mt-1.5 ${inputCls}`}>
+          <option>Dealer Pricing</option>
+          <option>Project Pricing</option>
+          <option>Bulk Pricing</option>
+        </select>
+      </div>
+      <div>
+        <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Product</label>
+        <input readOnly className={`mt-1.5 ${inputCls}`} value={form.product} />
       </div>
       <div>
         <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Project Details *</label>
