@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 
 # Base URL from environment
-BASE_URL = "https://50e58fb7-587f-487e-89d5-7c1f19c40ead.preview.emergentagent.com/api"
+BASE_URL = "https://motor-price-engine.preview.emergentagent.com/api"
 ADMIN_PASSWORD = "tred-admin-2025"
 
 # Test results tracking
