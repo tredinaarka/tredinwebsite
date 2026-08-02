@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Package } from 'lucide-react';
+import { ArrowRight, Package, Zap } from 'lucide-react';
 import SiteNav from '@/components/site-nav';
 import SiteFooter from '@/components/site-footer';
 import { PRODUCTS } from '@/lib/products';
@@ -44,8 +44,15 @@ export default function ProductsPage() {
                     <span key={a} className="text-xs px-2.5 py-1 rounded-md bg-slate-800/70 border border-slate-700 text-slate-300">{a}</span>
                   ))}
                 </div>
-                <div className="mt-7 inline-flex items-center gap-1.5 font-semibold text-slate-100 group-hover:text-amber-500">
-                  View specifications <ArrowRight className="w-4 h-4" />
+                <div className="mt-7 flex items-center gap-4">
+                  <div className="inline-flex items-center gap-1.5 font-semibold text-slate-100 group-hover:text-amber-500">
+                    View specifications <ArrowRight className="w-4 h-4" />
+                  </div>
+                  {p.slug === 'electrical-motors' && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest">
+                      <Zap className="w-3 h-3" /> Live Pricing
+                    </span>
+                  )}
                 </div>
               </div>
             </Link>

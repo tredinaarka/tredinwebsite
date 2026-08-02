@@ -2,7 +2,8 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import Link from 'next/link';
-import { Factory, Lock, LogOut, Mail, Phone, Building2, Package, FileText, Clock, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Factory, Lock, LogOut, Mail, Phone, Building2, Package, FileText, Clock, CheckCircle2, RefreshCw, FileSpreadsheet } from 'lucide-react';
+import PricelistPanel from './pricelist-panel';
 
 export default function AdminPage() {
   const [token, setToken] = useState(null);
@@ -142,8 +143,12 @@ export default function AdminPage() {
         <div className="flex gap-2 mb-6">
           <button onClick={() => setTab('rfqs')} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'rfqs' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>RFQs ({data.rfqs.length})</button>
           <button onClick={() => setTab('contacts')} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'contacts' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Contact Messages ({data.contacts.length})</button>
+          <button onClick={() => setTab('pricelist')} className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'pricelist' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}><FileSpreadsheet className="w-4 h-4" /> Motor Price List</button>
         </div>
 
+        {tab === 'pricelist' ? (
+          <PricelistPanel token={token} />
+        ) : (
         <div className="space-y-4">
           {items.length === 0 && (
             <div className="p-10 rounded-2xl bg-slate-900/40 border border-slate-800 border-dashed text-center text-slate-500">
@@ -187,6 +192,7 @@ export default function AdminPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </main>
   );

@@ -1,0 +1,24 @@
+{
+  "filename": "motor-prices-latest.xlsx",
+  "sizeBytes": 28967,
+  "uploadedAt": "2026-08-02T06:05:08.106Z",
+  "motorCount": 396,
+  "brandCounts": {
+    "ABB": 182,
+    "Siemens": 62,
+    "CG": 152
+  },
+  "efficiencies": [
+    "IE2",
+    "IE3",
+    "IE4"
+  ],
+  "poles": [
+    "2P",
+    "4P",
+    "6P",
+    "8P"
+  ],
+  "hpMin": 0.12,
+  "hpMax": 150
+}

@@ -53,6 +53,15 @@ export default function SiteNav() {
                           <div className="text-xs text-slate-500 mt-0.5">{p.tagline}</div>
                         </Link>
                       ))}
+                      <div className="mt-1 pt-2 border-t border-slate-800">
+                        <Link href="/motors" className="flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-amber-500/10 transition-colors group">
+                          <div>
+                            <div className="font-medium text-sm text-amber-400 group-hover:text-amber-300">Motor Price List</div>
+                            <div className="text-xs text-slate-500 mt-0.5">ABB • Siemens • CG — live pricing</div>
+                          </div>
+                          <span className="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">New</span>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -80,6 +89,10 @@ export default function SiteNav() {
                 {l.label}
               </Link>
             ))}
+            <Link href="/motors" onClick={() => setOpen(false)} className="flex items-center justify-between py-3 text-amber-400 hover:text-amber-300 border-b border-slate-800/50">
+              Motor Price List
+              <span className="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">New</span>
+            </Link>
             <Link href="/#rfq" onClick={() => setOpen(false)} className="block mt-4 text-center py-3 rounded-lg bg-amber-500 text-slate-950 font-semibold">
               Request a Quote
             </Link>

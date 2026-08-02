@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -250,16 +250,40 @@ function Projects() {
 function RFQForm() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', country: 'India', product: PRODUCTS[0].name, quantity: '', specifications: '', message: '' });
+  const [motorRef, setMotorRef] = useState('');
+
+  // Prefill from ?product= &motor= &slug= query params (used by "Contact for Pricing")
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get('product');
+    const m = params.get('motor');
+    if (p || m) {
+      setForm(f => {
+        const match = PRODUCTS.find(x => x.name.toLowerCase() === String(p || '').toLowerCase());
+        const product = match ? match.name : (p || f.product);
+        const specs = m ? `Motor reference: ${m}${f.specifications ? '\n' + f.specifications : ''}` : f.specifications;
+        return { ...f, product, specifications: specs };
+      });
+      if (m) setMotorRef(m);
+      // Smooth-scroll to the RFQ section
+      setTimeout(() => {
+        const el = document.getElementById('rfq');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const res = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, motorRef }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed');
       toast.success(data.message || 'RFQ submitted');
       setForm({ name: '', email: '', phone: '', company: '', country: 'India', product: PRODUCTS[0].name, quantity: '', specifications: '', message: '' });
+      setMotorRef('');
     } catch (err) {
       toast.error(err.message);
     } finally {

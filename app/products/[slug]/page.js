@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Download, ArrowRight, Package } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ArrowRight, Package } from 'lucide-react';
 import SiteNav from '@/components/site-nav';
 import SiteFooter from '@/components/site-footer';
 import ProductEnquiryForm from './enquiry-form';
+import PriceListBlock from '@/components/price-list-block';
 import { PRODUCTS } from '@/lib/products';
 
 export async function generateStaticParams() {
@@ -52,9 +53,14 @@ export default async function ProductDetail({ params }) {
                 <Link href="#enquire" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition-all hover:shadow-xl hover:shadow-amber-500/30">
                   Enquire Now <ArrowRight className="w-4 h-4" />
                 </Link>
-                <button className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700 font-semibold transition-all">
-                  <Download className="w-4 h-4" /> Datasheet (PDF)
-                </button>
+                {product.slug === 'electrical-motors' && (
+                  <Link href="/motors" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-800/60 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 font-semibold transition-all">
+                    Browse Motor Catalogue <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+              <div className="mt-8">
+                <PriceListBlock productName={product.name} productSlug={product.slug} />
               </div>
             </div>
 
